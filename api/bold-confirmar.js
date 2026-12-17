@@ -25,9 +25,9 @@ module.exports = async (req, res) => {
   try {
     const total = d.total != null ? `${d.total}` : '';
     const r = await entregar({ referencia: d.reference_id || orden, correo: d.payer_email, nombre: '', monto: total, boldId: d.transaction_id });
-    res.status(200).json({ estado: 'APPROVED', correo: r.ok ? r.cliente : r.motivo, aviso: r.aviso || 'no' });
+    res.status(200).json({ estado: 'APPROVED', monto: total, correo: r.ok ? r.cliente : r.motivo, aviso: r.aviso || 'no' });
   } catch (e) {
     console.error(e);
-    res.status(200).json({ estado: 'APPROVED', correo: 'error', detalle: String(e.message || e).slice(0, 200) });
+    res.status(200).json({ estado: 'APPROVED', monto: d.total, correo: 'error', detalle: String(e.message || e).slice(0, 200) });
   }
 };

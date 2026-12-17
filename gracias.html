@@ -33,6 +33,23 @@ p{margin:0 0 12px;font-size:17px}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2190248178291347');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2190248178291347&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <header><a href="/" aria-label="Volver a Creando con Gaaby"><img src="img/logo.png" alt="Creando con Gaaby" width="1023" height="447"></a></header>
@@ -100,6 +117,12 @@ p{margin:0 0 12px;font-size:17px}
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (d.estado === 'APPROVED') {
+            try {
+              if (window.fbq && !localStorage.getItem('px-' + orden)) {
+                fbq('track', 'Purchase', { value: Number(d.monto) || 0, currency: 'USD', content_name: producto }, { eventID: orden });
+                localStorage.setItem('px-' + orden, '1');
+              }
+            } catch (e) {}
             nota.textContent = d.correo === 'enviado' ? 'Pago confirmado. Ya te enviamos el correo.' : 'Pago confirmado. Si el correo no te llega en unos minutos, escríbeme.';
           } else if ((d.estado === 'PROCESSING' || d.estado === 'PENDING' || d.estado === 'NO_TRANSACTION_FOUND' || d.estado === 'bold-404') && intentos < 10) {
             setTimeout(confirmar, 4000);

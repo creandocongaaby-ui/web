@@ -179,6 +179,23 @@ footer a{color:var(--rosa-cl)}
   .foto{max-width:320px}
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2190248178291347');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2190248178291347&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -396,6 +413,7 @@ footer a{color:var(--rosa-cl)}
         if (!x.ok) throw new Error(x.d && x.d.error);
         document.getElementById('form-caja').style.display = 'none';
         document.getElementById('listo').style.display = 'block';
+        if (window.fbq) fbq('track', 'Lead', { content_name: 'Lista de espera Mía web' });
       })
       .catch(function(err){
         error((err && err.message) || 'No se pudo guardar. Inténtalo de nuevo en un momento.');
