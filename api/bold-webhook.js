@@ -55,15 +55,6 @@ const PRODUCTOS = {
     texto: 'Qué alegría que Mía te acompañe este 2027. Aquí tienes tu agenda lista para descargar.',
     extra: MIA_EXTRA,
   },
-  // Compra de prueba de 1 USD. Borrar después de probar.
-  miaprueba: {
-    nombre: 'Agenda Mía 2027 · Compra de prueba (un día por hoja, sin horario)',
-    asunto: 'Tu agenda Mía 2027 ya es tuya',
-    enlace: 'https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Mia-2027-un-dia-sin-horario.pdf',
-    boton: 'Descargar mi agenda',
-    texto: 'Qué alegría que Mía te acompañe este 2027. Aquí tienes tu agenda lista para descargar.',
-    extra: MIA_EXTRA,
-  },
   clase: {
     nombre: 'Clase Notion para mentes creativas',
     asunto: 'Tu clase Notion para mentes creativas',
