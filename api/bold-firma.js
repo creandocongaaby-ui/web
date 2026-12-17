@@ -10,6 +10,8 @@ const PRODUCTOS = {
   miados: { amount: 25, currency: 'USD', description: 'Agenda Mia 2027 - Dos dias por hoja sin horario', oferta: 17 },
   miaunohoras: { amount: 25, currency: 'USD', description: 'Agenda Mia 2027 - Un dia por hoja con horario', oferta: 17 },
   miauno: { amount: 25, currency: 'USD', description: 'Agenda Mia 2027 - Un dia por hoja sin horario', oferta: 17 },
+  // Compra de prueba de 1 USD: solo funciona con la clave. Borrar después de probar.
+  miaprueba: { amount: 1, currency: 'USD', description: 'Agenda Mia 2027 - Compra de prueba', clave: 'ad4cc653a74f' },
 };
 
 // Precio de lanzamiento de Mía hasta el 31 de diciembre de 2026, hora de Colombia.
@@ -19,6 +21,10 @@ module.exports = (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const id = String((req.query && req.query.producto) || '');
   const producto = PRODUCTOS[id];
+  if (producto && producto.clave && String((req.query && req.query.clave) || '') !== producto.clave) {
+    res.status(400).json({ error: 'Producto no válido' });
+    return;
+  }
   if (!producto) {
     res.status(400).json({ error: 'Producto no válido' });
     return;
