@@ -59,6 +59,9 @@ p{margin:0}
 .reloj{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 .reloj div{min-width:90px;padding:14px 12px;text-align:center;background:rgba(254,252,249,.08);border:1.5px dashed var(--rosa);border-radius:14px}
 .reloj b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.1;color:var(--crema)}
+.reloj .seg{min-width:64px;align-self:flex-end;padding:10px 10px}
+.reloj .seg b{font-size:24px}
+.reloj .seg small{font-size:10px}
 .reloj small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa-cl)}
 
 .form-zona{position:relative}
@@ -169,6 +172,7 @@ footer a{color:var(--rosa-cl)}
   .sello small{font-size:9.5px;letter-spacing:.08em}
   .sello b{font-size:23px}
   .reloj div{min-width:0;flex:1}
+  .reloj .seg{flex:.7}
   .reloj b{font-size:30px}
   .hero__txt{font-size:17px}
   .para-ti div{font-size:17px}
@@ -197,6 +201,7 @@ footer a{color:var(--rosa-cl)}
         <div><b id="r-d">--</b><small>días</small></div>
         <div><b id="r-h">--</b><small>horas</small></div>
         <div><b id="r-m">--</b><small>min</small></div>
+        <div class="seg"><b id="r-s">--</b><small>seg</small></div>
       </div>
     </div>
 
@@ -369,8 +374,9 @@ footer a{color:var(--rosa-cl)}
     document.getElementById('r-d').textContent = Math.floor(f / 864e5);
     document.getElementById('r-h').textContent = dos(Math.floor(f / 36e5) % 24);
     document.getElementById('r-m').textContent = dos(Math.floor(f / 6e4) % 60);
+    document.getElementById('r-s').textContent = dos(Math.floor(f / 1e3) % 60);
   }
-  tick(); setInterval(tick, 30000);
+  tick(); setInterval(tick, 1000);
 
   var form = document.getElementById('form'), btn = document.getElementById('enviar'), estado = document.getElementById('estado');
   function error(t){ estado.textContent = t; estado.className = 'estado error'; }
