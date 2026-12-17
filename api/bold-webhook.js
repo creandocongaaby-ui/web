@@ -13,7 +13,7 @@ const WHATSAPP = 'https://wa.me/573208944328';
 // Lo que reciben todas las versiones de Mía, además de su PDF.
 const MIA_EXTRA = `<p style="margin:0 0 12px">Además te dejo:</p>
 <p style="margin:0 0 10px"><a href="https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Stickers-Mia-2027.zip" style="color:#75052F;font-weight:600">Descargar mis 81 stickers</a></p>
-<p style="margin:0 0 18px"><a href="https://creandocongaaby.com/agenda-mia/guia-goodnotes/" style="color:#75052F;font-weight:600">Ver la guía para usarla en GoodNotes</a></p>
+<p style="margin:0 0 18px"><a href="https://creandocongaaby.com/agendamiapdf/guia-goodnotes/" style="color:#75052F;font-weight:600">Ver la guía para usarla en GoodNotes</a></p>
 <p style="background:#FFF1F6;border-radius:10px;padding:12px 16px;font-size:14px">Guarda este correo: los enlaces te sirven para volver a descargarla cuando la necesites.</p>`;
 
 const PRODUCTOS = {

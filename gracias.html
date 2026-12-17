@@ -66,7 +66,7 @@ p{margin:0 0 12px;font-size:17px}
     saludo.textContent = 'no pasa nada, lo intentamos de nuevo';
     titulo.innerHTML = 'No se pudo completar el <em>pago</em>';
     texto.innerHTML = '<p>Tu pago de ' + nombre + ' no se aprobó. Puedes intentarlo otra vez o escribirme y te ayudo.</p>';
-    boton('Volver a intentarlo', producto === 'sesion' ? '/#servicios' : (producto.indexOf('mia') === 0 ? '/agenda-mia/#versiones' : '/#recursos'));
+    boton('Volver a intentarlo', producto === 'sesion' ? '/#servicios' : (producto.indexOf('mia') === 0 ? '/agendamiapdf/#versiones' : '/#recursos'));
     boton('Escríbeme por WhatsApp', wa('Hola Gaby, intenté pagar ' + nombre + ' y no se aprobó.'), true);
   } else if (estado === 'pending' || estado === 'processing') {
     saludo.textContent = 'un momentito';
@@ -81,7 +81,7 @@ p{margin:0 0 12px;font-size:17px}
   } else {
     titulo.innerHTML = 'Gracias por tu <em>compra</em>';
     texto.innerHTML = '<p>Te envié a tu correo el acceso a ' + nombre + '. Puede tardar unos minutos en llegar; si no lo ves, revisa tu carpeta de spam o promociones.</p>';
-    if (producto.indexOf('mia') === 0) boton('Ver la guía para GoodNotes', '/agenda-mia/guia-goodnotes/');
+    if (producto.indexOf('mia') === 0) boton('Ver la guía para GoodNotes', '/agendamiapdf/guia-goodnotes/');
     boton('No me llegó el correo', wa('Hola Gaby, ya pagué ' + nombre + ' y no me llegó el correo con el acceso.'), true);
   }
   boton('Volver a la página', '/', true);
