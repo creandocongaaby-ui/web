@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mía 2027 · Lista de espera | Creando con Gaaby</title>
+<meta name="description" content="Mía es tu agenda 2027 en la web: la usas en la computadora, la tablet y el teléfono. Sale a la venta el 3 de enero. Anótate en la lista de espera y recibe beneficios y un precio muy especial.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Mía 2027 · Tu año organizado, siempre en la mano">
+<meta property="og:description" content="Sale a la venta el 3 de enero. Anótate en la lista y recibe un precio muy especial.">
+<meta property="og:image" content="https://creandocongaaby.com/registromia/img/mia-semana.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta name="theme-color" content="#75052F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600;700&display=swap">
+<style>
+:root{
+  --vino:#75052F; --vino-2:#4E0320; --rosa:#FFA6C8; --rosa-osc:#D97FA3; --rosa-cl:#FECEE0; --rosa-xcl:#FFF1F6;
+  --crema:#FEFCF9; --crema-2:#F3EEE7; --salvia:#D9DBB8; --papel:#FFFFFF;
+  --serif:'DM Serif Display',Georgia,serif; --sans:'Poppins',system-ui,sans-serif; --mano:'Caveat',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--vino);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.08}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.label{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.mano{font-family:var(--mano);font-weight:700}
+.brillo{font-style:italic;background:linear-gradient(transparent 62%,var(--rosa-cl) 62%);padding:0 .08em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:12px;background:var(--vino);color:var(--crema);font:600 16px var(--sans);text-decoration:none;border:1.5px solid var(--vino);cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--vino-2)}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px;border-radius:6px}
+
+/* parche: borde punteado interno y sombra desplazada */
+.parche{position:relative;background:var(--papel);border-radius:22px;box-shadow:8px 8px 0 var(--rosa-cl)}
+.parche::after{content:"";position:absolute;inset:10px;border:1.5px dashed var(--rosa-osc);border-radius:15px;pointer-events:none;opacity:.7}
+
+/* nav */
+.nav{background:var(--vino)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.nav img{height:54px;width:auto}
+.nav span{color:var(--rosa-cl);font-size:14px;font-weight:500;letter-spacing:.06em}
+
+/* hero */
+.hero{padding:72px 0 88px;background:radial-gradient(circle at 85% 10%,var(--rosa-xcl),transparent 55%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero .label{color:var(--rosa-osc)}
+.hero h1{font-size:clamp(42px,6vw,72px);margin:16px 0 20px}
+.hero__txt{font-size:19px;max-width:520px}
+.fecha{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:10px 18px;background:var(--rosa-cl);border-radius:12px;font-weight:600}
+.fecha .mano{font-size:32px;line-height:1}
+
+.reloj{display:flex;gap:12px;margin:24px 0 0;flex-wrap:wrap}
+.reloj div{min-width:82px;padding:14px 12px;text-align:center;background:var(--papel);border:1.5px solid var(--rosa-cl);border-radius:14px}
+.reloj b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1}
+.reloj small{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+
+/* formulario */
+.form{padding:36px 34px 34px}
+.form h2{font-size:32px;margin-bottom:8px}
+#form-caja > p{margin-bottom:22px}
+.ventajas{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.ventajas li{display:flex;gap:12px;align-items:flex-start}
+.ventajas li::before{content:"";flex:0 0 22px;height:22px;margin-top:2px;border-radius:50%;background:var(--rosa-cl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2375052F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+input[type=text],input[type=email]{width:100%;min-height:52px;padding:12px 16px;margin-bottom:16px;border:1.5px solid var(--rosa-cl);border-radius:12px;background:var(--crema);font:400 16px var(--sans);color:var(--vino)}
+input:focus{outline:none;border-color:var(--rosa-osc);background:var(--papel)}
+.form .btn{width:100%;margin-top:4px}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nota{font-size:13px;margin-top:14px;opacity:.8;text-align:center}
+.estado{margin-top:14px;padding:12px 16px;border-radius:12px;font-size:15px;display:none}
+.estado.error{display:block;background:var(--rosa-xcl);border:1.5px solid var(--rosa-osc)}
+.listo{display:none;text-align:center;padding:12px 4px}
+.listo h2{margin-bottom:12px}
+.listo .mano{font-size:30px;color:var(--rosa-osc);margin-top:14px}
+
+/* secciones */
+section{padding:88px 0}
+.titulo{text-align:center;max-width:720px;margin:0 auto 48px}
+.titulo .label{color:var(--rosa-osc)}
+.titulo h2{font-size:clamp(34px,4.4vw,50px);margin:12px 0 14px}
+.fondo-rosa{background:var(--rosa-xcl)}
+.fondo-vino{background:var(--vino);color:var(--crema)}
+.fondo-vino .label{color:var(--rosa)}
+.fondo-vino .brillo{color:var(--rosa);background:none}
+
+.captura{border-radius:18px;overflow:hidden;border:1.5px solid var(--rosa-cl);box-shadow:0 24px 60px -24px rgba(117,5,47,.35);background:var(--papel)}
+
+.para-ti{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px;margin:0 auto}
+.para-ti div{padding:22px 24px;background:var(--papel);border-radius:16px;border:1.5px solid var(--rosa-cl)}
+
+.pantallas{display:grid;grid-template-columns:2.2fr 1fr;gap:36px;align-items:center}
+.pantallas .tel{max-width:300px;margin:0 auto;border-radius:34px;overflow:hidden;border:8px solid var(--vino);box-shadow:0 24px 60px -24px rgba(117,5,47,.45)}
+.pie-img{text-align:center;margin-top:14px;font-size:15px}
+
+.funciones{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.funciones div{padding:26px 26px 28px;background:var(--papel);border-radius:18px;border:1.5px solid var(--rosa-cl)}
+.funciones h3{font-size:24px;margin-bottom:8px}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.duo h2{font-size:clamp(34px,4.4vw,50px);margin:12px 0 18px}
+.duo p + p{margin-top:14px}
+.carta-img{max-width:300px;margin:0 auto;border-radius:34px;overflow:hidden;border:8px solid var(--rosa)}
+
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--papel);border:1.5px solid var(--rosa-cl);border-radius:14px;padding:4px 24px}
+.faq summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 18px}
+
+.final{text-align:center}
+.final h2{font-size:clamp(36px,5vw,56px);margin:14px 0 18px}
+.final p{max-width:560px;margin:0 auto 30px}
+.final .btn{background:var(--crema);color:var(--vino);border-color:var(--crema)}
+.final .btn:hover{background:var(--papel)}
+
+footer{padding:34px 0;text-align:center;font-size:14px;background:var(--vino-2);color:var(--rosa-cl)}
+footer a{color:var(--rosa-cl)}
+
+@media (max-width:900px){
+  .hero{padding:48px 0 64px}
+  .hero .wrap,.duo,.pantallas{grid-template-columns:1fr;gap:40px}
+  .funciones{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+}
+@media (max-width:600px){
+  .wrap{padding:0 22px}
+  .nav span{display:none}
+  .para-ti,.funciones{grid-template-columns:1fr}
+  .form{padding:30px 24px 28px}
+  .reloj div{min-width:0;flex:1}
+  .reloj b{font-size:28px}
+  .hero__txt{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="/" aria-label="Creando con Gaaby"><img src="/img/logo.png" alt="Creando con Gaaby"></a>
+    <span>Mía 2027 · Lista de espera</span>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="label">Tu agenda 2027 en la web</p>
+      <h1>Tu año organizado, <span class="brillo">siempre en la mano</span></h1>
+      <p class="hero__txt">Mía es la agenda que usas en la computadora, la tablet y el teléfono. La personalizas a tu manera, escribes donde quieras y te acompaña todo el año.</p>
+      <div class="fecha"><span>Sale a la venta el</span> <span class="mano">3 de enero</span></div>
+      <div class="reloj" id="reloj" aria-label="Cuenta regresiva al lanzamiento">
+        <div><b id="r-d">--</b><small>días</small></div>
+        <div><b id="r-h">--</b><small>horas</small></div>
+        <div><b id="r-m">--</b><small>min</small></div>
+      </div>
+    </div>
+
+    <div class="parche form" id="registro">
+      <div id="form-caja">
+        <h2>Entra antes que nadie</h2>
+        <p>El 3 de enero sale Mía a la venta. Déjame tu correo y te aviso primero.</p>
+        <ul class="ventajas">
+          <li>Beneficios exclusivos para la lista</li>
+          <li>Un precio muy especial solo para ti</li>
+          <li>30 días para probarla gratis</li>
+        </ul>
+        <form id="form" novalidate>
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="given-name" required maxlength="60">
+          <label for="correo">Tu correo</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" required maxlength="120">
+          <div class="trampa" aria-hidden="true"><label for="web">Web</label><input id="web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="btn" type="submit" id="enviar">Quiero estar en la lista</button>
+          <div class="estado" id="estado" role="alert"></div>
+          <p class="nota">Solo te escribo sobre Mía. Te puedes salir cuando quieras.</p>
+        </form>
+      </div>
+      <div class="listo" id="listo">
+        <h2>Ya estás en la lista</h2>
+        <p>Te acabo de enviar un correo de bienvenida. Si no lo ves, revisa en promociones o spam y muévelo a principal, así no te pierdes tus beneficios el 3 de enero.</p>
+        <p class="mano">Nos vemos pronto</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fondo-rosa">
+  <div class="wrap">
+    <div class="titulo">
+      <p class="label">Para quién es</p>
+      <h2>Mía es para ti si…</h2>
+    </div>
+    <div class="para-ti">
+      <div>Empiezas una agenda con toda la emoción y a las dos semanas ya no la abres.</div>
+      <div>Tienes pendientes en el teléfono, en notas sueltas y en tu cabeza.</div>
+      <div>Quieres organizarte sin cargar una libreta para todos lados.</div>
+      <div>Te gusta que tus cosas se vean bonitas y se sientan tuyas.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <p class="label">Cómo se ve por dentro</p>
+      <h2>La misma agenda en todas tus pantallas</h2>
+      <p>Escribes en la computadora y lo ves en el teléfono. Todo queda guardado en tu cuenta.</p>
+    </div>
+    <div class="pantallas">
+      <div>
+        <div class="captura"><img src="img/mia-semana.jpg" alt="Vista de dos días de Mía en la computadora" loading="lazy" width="1600" height="1000"></div>
+        <p class="pie-img">En la computadora</p>
+      </div>
+      <div>
+        <div class="tel"><img src="img/mia-telefono.jpg" alt="Vista de hoy en el teléfono" loading="lazy" width="600" height="1298"></div>
+        <p class="pie-img">En el teléfono</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fondo-rosa">
+  <div class="wrap">
+    <div class="titulo">
+      <p class="label">Lo que trae</p>
+      <h2>Todo tu año en <span class="brillo">un solo lugar</span></h2>
+    </div>
+    <div class="funciones">
+      <div><h3>Hazla tuya</h3><p>Eliges la portada, los colores y la letra. Cambias el estilo cuando quieras.</p></div>
+      <div><h3>Tu horario</h3><p>Pones tus horas, desde la que te levantas hasta la que terminas. O solo anotas tus pendientes.</p></div>
+      <div><h3>Escribe donde quieras</h3><p>En el día, en los cuadritos del mes o en una nota pegada encima.</p></div>
+      <div><h3>Día, semana y mes</h3><p>Cambias de vista según lo que necesites ver hoy.</p></div>
+      <div><h3>Stickers</h3><p>Decora tus días con stickers con la esencia de Creando con Gaaby.</p></div>
+      <div><h3>Recordatorios</h3><p>Mía te avisa lo importante para que no se te pase nada.</p></div>
+      <div><h3>Metas y hábitos</h3><p>Divides tus metas en pasos y marcas tus hábitos día a día.</p></div>
+      <div><h3>Mapa de sueños</h3><p>Un espacio para tener a la vista lo que quieres lograr este año.</p></div>
+      <div><h3>Finanzas</h3><p>Tus ingresos, gastos y días de pago, sin complicarte.</p></div>
+    </div>
+    <div class="captura" style="margin-top:44px"><img src="img/mia-personaliza.jpg" alt="Pantalla para personalizar portada, colores y letra" loading="lazy" width="1600" height="1000"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap duo">
+    <div class="carta-img"><img src="img/mia-carta.jpg" alt="Carta 2028 bloqueada hasta el 1 de enero de 2028" loading="lazy" width="600" height="1298"></div>
+    <div>
+      <p class="label" style="color:var(--rosa-osc)">Un detalle especial</p>
+      <h2>Una carta para <span class="brillo">tu yo de 2028</span></h2>
+      <p>Al empezar el año le escribes a la persona que vas a ser cuando termine.</p>
+      <p>La carta queda guardada y se abre el 1 de enero de 2028. Ese día vas a leer lo que soñabas y ver todo lo que lograste.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fondo-rosa">
+  <div class="wrap">
+    <div class="titulo">
+      <p class="label">Preguntas frecuentes</p>
+      <h2>Lo que me preguntan</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Cuándo sale Mía?</summary><p>El 3 de enero sale a la venta. Si estás en la lista, te escribo ese día con tus beneficios.</p></details>
+      <details><summary>¿Necesito un iPad o descargar una aplicación?</summary><p>No. Mía funciona en la web: entras desde el navegador de tu computadora, tablet o teléfono.</p></details>
+      <details><summary>¿Puedo probarla antes de pagar?</summary><p>Sí. Vas a poder usar Mía 30 días gratis y después decides si te quedas.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>El precio lo conoces el 3 de enero. Las personas de la lista van a tener beneficios y un precio muy especial.</p></details>
+      <details><summary>¿Registrarme en la lista tiene algún costo?</summary><p>No. La lista es gratis y no te compromete a comprar.</p></details>
+      <details><summary>¿Tengo dudas, a quién le escribo?</summary><p>Escríbeme a <a href="mailto:creandocongaaby@gmail.com">creandocongaaby@gmail.com</a> y te respondo yo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fondo-vino final">
+  <div class="wrap">
+    <p class="label">El 3 de enero sale Mía</p>
+    <h2>Empieza tu 2027 <span class="brillo">con orden</span></h2>
+    <p>Anótate en la lista y recibe beneficios y un precio muy especial solo para ti. Además, la pruebas 30 días gratis.</p>
+    <a class="btn" href="#registro">Quiero estar en la lista</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Creando con Gaaby · <a href="https://instagram.com/creandocongaaby">@creandocongaaby</a></div>
+</footer>
+
+<script>
+(function(){
+  // Cuenta regresiva al 3 de enero de 2027, 00:00 hora de Colombia
+  var meta = new Date('2027-01-03T00:00:00-05:00').getTime();
+  function dos(n){ return n < 10 ? '0' + n : String(n); }
+  function tick(){
+    var f = Math.max(0, meta - Date.now());
+    document.getElementById('r-d').textContent = Math.floor(f / 864e5);
+    document.getElementById('r-h').textContent = dos(Math.floor(f / 36e5) % 24);
+    document.getElementById('r-m').textContent = dos(Math.floor(f / 6e4) % 60);
+  }
+  tick(); setInterval(tick, 30000);
+
+  var form = document.getElementById('form'), btn = document.getElementById('enviar'), estado = document.getElementById('estado');
+  function error(t){ estado.textContent = t; estado.className = 'estado error'; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nombre = form.nombre.value.trim(), correo = form.correo.value.trim();
+    if (!nombre) return error('Escribe tu nombre.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return error('Revisa tu correo, parece que le falta algo.');
+    estado.className = 'estado';
+    btn.disabled = true; btn.textContent = 'Guardando…';
+    fetch('/api/registro-mia', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: nombre, correo: correo, web: form.web.value })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(x){
+        if (!x.ok) throw new Error(x.d && x.d.error);
+        document.getElementById('form-caja').style.display = 'none';
+        document.getElementById('listo').style.display = 'block';
+      })
+      .catch(function(err){
+        error((err && err.message) || 'No se pudo guardar. Inténtalo de nuevo en un momento.');
+        btn.disabled = false; btn.textContent = 'Quiero estar en la lista';
+      });
+  });
+})();
+</script>
+</body>
+</html>
