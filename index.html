@@ -290,6 +290,34 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
 .contacto a small{font-size:13px;color:var(--rosa-cl)}
 .contacto a:hover span{text-decoration:underline}
 .footer__base{border-top:1px solid rgba(243,238,231,.2);margin-top:48px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--rosa-cl)}
+
+/* Mía 2027 destacada */
+.nav__links a.nav__mia{background:var(--rosa);color:var(--vino);padding:6px 14px;border-radius:999px;font-weight:600}
+.nav__links a.nav__mia:hover{color:var(--vino);background:var(--rosa-cl)}
+.mia{background:var(--vino);color:var(--crema);padding:88px 0;overflow:hidden}
+.mia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
+.mia__nuevo{display:inline-block;background:var(--rosa);color:var(--vino);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.mia h2{font-size:clamp(38px,5vw,64px);margin:18px 0 18px;color:var(--crema)}
+.mia .brillo{color:var(--rosa);background:none}
+.mia p{font-size:18px;color:var(--crema-2);max-width:540px}
+.mia__lista{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.mia__lista li{display:flex;gap:12px;align-items:center;font-weight:500}
+.mia__lista li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--rosa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2375052F' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.mia__compra{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:30px}
+.mia__precio{font-family:var(--serif);font-size:54px;line-height:1;color:var(--crema)}
+.mia__precio s{font-family:var(--sans);font-size:20px;opacity:.6;margin-right:10px;vertical-align:middle}
+.mia__precio small{font-family:var(--sans);font-size:16px;font-weight:600}
+.mia__btn{background:var(--rosa);color:var(--vino);border-color:var(--rosa)}
+.mia__btn:hover{background:var(--rosa-cl);color:var(--vino)}
+.mia__nota{display:block;margin-top:14px;font-size:26px;line-height:1.2;color:var(--rosa)}
+.mia__visual{position:relative;display:block;padding:30px 20px 40px}
+.mia__ipad{display:block;position:relative;z-index:2;background:#1f1f1f;border-radius:28px;padding:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:rotate(-2deg)}
+.mia__ipad img{border-radius:14px;width:100%;height:auto}
+.mia__hoja{position:absolute;z-index:1;width:46%;background:var(--papel);border-radius:12px;padding:6px;box-shadow:0 16px 30px -12px rgba(0,0,0,.45)}
+.mia__hoja img{border-radius:8px;width:100%;height:auto}
+.mia__hoja--a{right:-10px;top:-6px;transform:rotate(7deg)}
+.mia__hoja--b{left:-6px;bottom:0;transform:rotate(-8deg);z-index:3;width:38%}
+@media (max-width:900px){.mia{padding:64px 0}.mia .wrap{grid-template-columns:1fr;gap:40px}.mia__visual{padding:24px 18px 36px}.mia__hoja--a{right:4px}.mia__hoja--b{left:4px}}
 </style>
 <script src="https://checkout.bold.co/library/boldPaymentButton.js" defer></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -308,7 +336,7 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
   </defs>
 </svg>
 
-<div class="topbar"><span class="topbar__frase">El orden te da libertad · </span><a href="https://wa.me/573208944328?text=Hola%20Gaby%2C%20vengo%20de%20tu%20p%C3%A1gina%20web%20y%20quiero%20ordenar%20mi%20negocio">Escríbeme por WhatsApp</a></div>
+<div class="topbar"><span class="topbar__frase">Nuevo: Mía 2027, tu agenda digital para GoodNotes · </span><a href="/agendamiapdf/" data-mia-barra>Precio de lanzamiento: 17 USD</a></div>
 
 <header class="nav">
   <div class="wrap">
@@ -319,6 +347,7 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
       <a class="nav__link" href="#servicios">Servicios</a>
       <a class="nav__link" href="#sobre-mi">Sobre mí</a>
       <a class="nav__link" href="#recursos">Recursos</a>
+      <a class="nav__link nav__mia" href="/agendamiapdf/">Agenda Mía</a>
       <div class="nav__redes"><a class="nav__ig" href="https://www.instagram.com/creandocongaaby" aria-label="Instagram de Creando con Gaaby"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
       <a class="nav__ig" href="https://www.tiktok.com/@creandocongaaby" aria-label="TikTok de Creando con Gaaby"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.8 2.2 4.6 5 5"/></svg></a></div>
     </nav>
@@ -361,6 +390,29 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
     <span>Estrategia de contenido <svg width="16" height="16" fill="#FFA6C8"><use href="#brillo"/></svg> Sistemas en Notion <svg width="16" height="16" fill="#FFA6C8"><use href="#brillo"/></svg> Organización de equipos <svg width="16" height="16" fill="#75052F"><use href="#brillo"/></svg> Project management <svg width="16" height="16" fill="#FFA6C8"><use href="#brillo"/></svg></span>
   </div>
 </div>
+
+
+<!-- MÍA 2027 -->
+<section class="mia" id="mia">
+  <div class="wrap">
+    <div class="mia__texto">
+      <span class="mia__nuevo">Nuevo</span>
+      <h2>Mía 2027, tu año organizado <span class="brillo">en tu iPad</span></h2>
+      <p>Mi agenda digital para GoodNotes: sueñas tu año, lo aterrizas en metas y lo planificas mes a mes, semana a semana y día a día. Con enlaces para moverte en un toque y 81 stickers.</p>
+      <ul class="mia__lista"><li>4 versiones para elegir</li><li>Mapa de sueños, metas y plan de ahorro</li><li>Te llega al correo apenas pagas</li></ul>
+      <div class="mia__compra">
+        <span class="mia__precio" data-precio-mia><s>25</s>17 <small>USD</small></span>
+        <a class="btn mia__btn" href="/agendamiapdf/">Quiero mi agenda</a>
+      </div>
+      <span class="mia__nota mano" data-mia-nota>precio de lanzamiento hasta el 31 de diciembre</span>
+    </div>
+    <a class="mia__visual" href="/agendamiapdf/" aria-label="Ver la agenda Mía 2027">
+      <span class="mia__ipad"><img src="agendamiapdf/img/portada.jpg" alt="Portada de la agenda Mía 2027" loading="lazy" width="1200" height="900"></span>
+      <span class="mia__hoja mia__hoja--a"><img src="agendamiapdf/img/v1s.jpg" alt="" loading="lazy" width="1200" height="900"></span>
+      <span class="mia__hoja mia__hoja--b"><img src="agendamiapdf/img/ahorro.jpg" alt="" loading="lazy" width="1200" height="900"></span>
+    </a>
+  </div>
+</section>
 
 <!-- DOLOR -->
 <section class="dolor">
@@ -632,7 +684,7 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
   });
 
   // Precio de lanzamiento de Mía hasta el 31 de diciembre de 2026
-  if(Date.now()>=Date.parse('2027-01-01T00:00:00-05:00')){document.querySelectorAll('[data-precio-mia]').forEach(function(p){p.innerHTML='25 <small>USD</small>';});}
+  if(Date.now()>=Date.parse('2027-01-01T00:00:00-05:00')){document.querySelectorAll('[data-precio-mia]').forEach(function(p){p.innerHTML='25 <small>USD</small>';});document.querySelectorAll('[data-mia-nota]').forEach(function(n){n.remove();});var b=document.querySelector('[data-mia-barra]');if(b)b.textContent='Conócela aquí';}
 
   document.querySelectorAll('[data-carrusel]').forEach(function(c){
     var pista=c.querySelector('.carrusel__pista'), slides=[].slice.call(pista.children), puntos=c.querySelector('[data-puntos]');
