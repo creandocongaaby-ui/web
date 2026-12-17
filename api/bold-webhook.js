@@ -18,7 +18,7 @@ const MIA_EXTRA = `<p style="margin:0 0 10px;font-weight:bold">Cómo llevarla a 
 <tr><td style="vertical-align:top;width:34px;padding:0"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#75052F;color:#FECEE0;font-weight:bold">3</span></td><td style="padding:2px 0 0">Elige <b>Importar como nuevo documento</b> y listo, ya puedes escribir. Para usar las pestañas y los enlaces, tócalos en modo lectura.</td></tr>
 </table>
 <p style="margin:0 0 10px">También te dejo:</p>
-<p style="margin:0 0 8px"><a href="https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Stickers-Mia-2027.zip" style="color:#75052F;font-weight:600">Descargar mis 81 stickers</a></p>
+<p style="margin:0 0 8px"><a href="https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Stickers-Mia-2027.zip" style="color:#75052F;font-weight:600">Descargar mis 75 stickers</a></p>
 <p style="margin:0 0 18px"><a href="https://creandocongaaby.com/agendamiapdf/guia-goodnotes/" style="color:#75052F;font-weight:600">Ver la guía completa (stickers y enlaces)</a></p>
 <p style="background:#FFF1F6;border-radius:10px;padding:12px 16px;font-size:14px">Guarda este correo: los enlaces te sirven para volver a descargarla cuando la necesites.</p>`;
 
