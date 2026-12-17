@@ -320,6 +320,15 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
 .mia__hoja--a{right:-10px;top:-6px;transform:rotate(7deg)}
 .mia__hoja--b{left:-6px;bottom:0;transform:rotate(-8deg);z-index:3;width:38%}
 @media (max-width:900px){.mia{padding:64px 0}.mia .wrap{grid-template-columns:1fr;gap:40px}.mia__visual{padding:24px 18px 36px}.mia__hoja--a{right:4px}.mia__hoja--b{left:4px}}
+
+.miaweb{background:var(--rosa-cl);padding:72px 0}
+.miaweb__card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px;align-items:center;background:var(--papel);border-radius:28px;padding:36px 48px;box-shadow:8px 8px 0 var(--rosa)}
+.miaweb__img img{border-radius:28px;border:8px solid var(--vino);width:100%;height:auto;max-height:340px;object-fit:cover;object-position:top}
+.miaweb h2{font-size:clamp(32px,4.2vw,50px);margin:10px 0 14px}
+.miaweb p{font-size:17px;max-width:620px}
+.miaweb__accion{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:24px}
+.miaweb__accion .mano{font-size:28px;color:var(--rosa-osc)}
+@media (max-width:760px){.miaweb{padding:56px 0}.miaweb__card{grid-template-columns:1fr;padding:30px 24px;gap:28px}.miaweb__img{max-width:180px;margin:0 auto}}
 </style>
 <script src="https://checkout.bold.co/library/boldPaymentButton.js" defer></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -407,13 +416,27 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
         <a class="btn mia__btn" href="/agendamiapdf/">Quiero mi agenda</a>
       </div>
       <span class="mia__nota mano" data-mia-nota>precio de lanzamiento hasta el 31 de diciembre</span>
-      <p class="mia__web">¿La prefieres en la web, en el teléfono y la computadora? <a href="/registromia/">Anótate en la lista de Mía web</a></p>
     </div>
     <a class="mia__visual" href="/agendamiapdf/" aria-label="Ver la agenda Mía 2027">
       <span class="mia__ipad"><img src="agendamiapdf/img/portada.jpg" alt="Portada de la agenda Mía 2027" loading="lazy" width="1200" height="900"></span>
       <span class="mia__hoja mia__hoja--a"><img src="agendamiapdf/img/v1s.jpg" alt="" loading="lazy" width="1200" height="900"></span>
       <span class="mia__hoja mia__hoja--b"><img src="agendamiapdf/img/ahorro.jpg" alt="" loading="lazy" width="1200" height="900"></span>
     </a>
+  </div>
+</section>
+
+<!-- MÍA WEB -->
+<section class="miaweb" id="mia-web">
+  <div class="wrap">
+    <div class="miaweb__card">
+      <div class="miaweb__img"><img src="registromia/img/mia-telefono.jpg" alt="Mía en el teléfono" loading="lazy" width="600" height="1298"></div>
+      <div class="miaweb__texto">
+        <span class="label">Muy pronto</span>
+        <h2>Mía también en <span class="brillo">la web</span></h2>
+        <p>¿Prefieres usarla en el teléfono, la tablet y la computadora, sin descargar nada? Estoy preparando la versión web de Mía. Anótate en la lista y recibe beneficios y un precio muy especial.</p>
+        <div class="miaweb__accion"><a class="btn" href="/registromia/">Quiero estar en la lista</a><span class="mano">sale el 3 de enero</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -595,7 +618,7 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
   <div class="wrap">
     <div class="recursos__cab">
       <div><span class="label">A tu ritmo</span><h2 style="margin-top:8px">Recursos para empezar <span class="brillo">hoy</span></h2></div>
-      <p style="max-width:420px;font-size:17px">Si prefieres ordenarte por tu cuenta, empieza con mis plantillas y mi clase de Notion.</p>
+      <p style="max-width:420px;font-size:17px">Si prefieres ordenarte por tu cuenta, empieza con mi agenda Mía, mi plantilla y mi clase de Notion.</p>
     </div>
     <div class="recursos__grid">
       <article class="recurso recurso--rosa">
@@ -603,6 +626,13 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
         <div class="recurso__info">
           <div><span class="label">Agenda digital para GoodNotes</span><h3>Mía 2027</h3><p class="recurso__desc">Tu año organizado en tu iPad, con 4 versiones para elegir.</p><p class="recurso__desc">Incluye:</p><ul class="incluye"><li>Mapa de sueños, metas y plan de ahorro</li><li>Meses, semanas y días con enlaces</li><li>75 stickers y carta 2028</li></ul></div>
           <div class="recurso__compra"><span class="precio" data-precio-mia><s style="font-size:.55em;opacity:.6;margin-right:6px">25</s>17 <small>USD</small></span><a class="btn" href="/agendamiapdf/">Quiero mi agenda</a></div>
+        </div>
+      </article>
+      <article class="recurso recurso--oliva">
+        <div class="recurso__img"><img src="registromia/img/mia-semana.jpg" alt="Vista de Mía web en la computadora" loading="lazy"></div>
+        <div class="recurso__info">
+          <div><span class="label">Muy pronto · Agenda web</span><h3>Mía web</h3><p class="recurso__desc">Tu agenda en el teléfono, la tablet y la computadora, sin descargar nada.</p><p class="recurso__desc">Incluye:</p><ul class="incluye"><li>Escribe donde quieras y personalízala</li><li>Recordatorios, metas y hábitos</li><li>30 días para probarla gratis</li></ul></div>
+          <div class="recurso__compra"><span class="precio" style="font-size:20px">Sale el 3 de enero</span><a class="btn" href="/registromia/">Quiero estar en la lista</a></div>
         </div>
       </article>
       <article class="recurso recurso--oliva">
