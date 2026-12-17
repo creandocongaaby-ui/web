@@ -544,13 +544,20 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
     </div>
     <div class="recursos__grid">
       <article class="recurso recurso--rosa">
+        <div class="recurso__img"><img src="agenda-mia/img/portada.jpg" alt="Portada de la agenda digital Mía 2027" loading="lazy"></div>
+        <div class="recurso__info">
+          <div><span class="label">Agenda digital para GoodNotes</span><h3>Mía 2027</h3><p class="recurso__desc">Tu año organizado en tu iPad, con 4 versiones para elegir.</p><p class="recurso__desc">Incluye:</p><ul class="incluye"><li>Mapa de sueños, metas y plan de ahorro</li><li>Meses, semanas y días con enlaces</li><li>81 stickers y carta 2028</li></ul></div>
+          <div class="recurso__compra"><span class="precio" data-precio-mia><s style="font-size:.55em;opacity:.6;margin-right:6px">25</s>17 <small>USD</small></span><a class="btn" href="/agenda-mia/">Quiero mi agenda</a></div>
+        </div>
+      </article>
+      <article class="recurso recurso--oliva">
         <div class="recurso__img"><img src="img/notion-clase.jpg" alt="Página de la clase Tu primer sistema de Notion con las secciones Espacio Personal, Recursos y Clase Grabada" loading="lazy"></div>
         <div class="recurso__info">
           <div><span class="label">Clase</span><h3>Notion para mentes creativas</h3><p class="recurso__desc">Aprende a usar Notion desde lo básico y arma tu primer sistema.</p><p class="recurso__desc">Incluye:</p><ul class="incluye"><li>Clase grabada</li><li>Recursos</li><li>Espacio personal en Notion</li></ul></div>
           <div class="recurso__compra"><span class="precio">25 <small>USD</small></span><a class="btn" data-pagar="clase" href="https://wa.me/573208944328?text=Hola%20Gaby%2C%20quiero%20la%20clase%20Notion%20para%20mentes%20creativas">Quiero la clase</a></div>
         </div>
       </article>
-      <article class="recurso recurso--oliva">
+      <article class="recurso recurso--rosa">
         <div class="recurso__img"><img src="img/notion-calendario.jpg" alt="Vista del calendario de contenido en Notion" loading="lazy"></div>
         <div class="recurso__info">
           <div><span class="label">Plantilla de Notion</span><h3>Plantilla de contenido</h3><p class="recurso__desc">Incluye:</p>
@@ -623,6 +630,9 @@ footer{background:var(--vino);color:var(--crema);padding:72px 0 36px}
         .finally(function(){ setTimeout(function(){ btn.removeAttribute('aria-busy'); btn.textContent=texto; },2500); });
     });
   });
+
+  // Precio de lanzamiento de Mía hasta el 31 de diciembre de 2026
+  if(Date.now()>=Date.parse('2027-01-01T00:00:00-05:00')){document.querySelectorAll('[data-precio-mia]').forEach(function(p){p.innerHTML='25 <small>USD</small>';});}
 
   document.querySelectorAll('[data-carrusel]').forEach(function(c){
     var pista=c.querySelector('.carrusel__pista'), slides=[].slice.call(pista.children), puntos=c.querySelector('[data-puntos]');

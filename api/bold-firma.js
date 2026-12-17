@@ -6,7 +6,14 @@ const PRODUCTOS = {
   clase: { amount: 25, currency: 'USD', description: 'Clase Notion para mentes creativas' },
   plantilla: { amount: 15, currency: 'USD', description: 'Plantilla de contenido en Notion' },
   sesion: { amount: 150, currency: 'USD', description: 'Sesion 1:1 con Gaby' },
+  miadoshoras: { amount: 25, currency: 'USD', description: 'Agenda Mia 2027 - Dos dias por hoja con horario', oferta: 17 },
+  miados: { amount: 25, currency: 'USD', description: 'Agenda Mia 2027 - Dos dias por hoja sin horario', oferta: 17 },
+  miaunohoras: { amount: 25, currency: 'USD', description: 'Agenda Mia 2027 - Un dia por hoja con horario', oferta: 17 },
+  miauno: { amount: 25, currency: 'USD', description: 'Agenda Mia 2027 - Un dia por hoja sin horario', oferta: 17 },
 };
+
+// Precio de lanzamiento de Mía hasta el 31 de diciembre de 2026, hora de Colombia.
+const FIN_OFERTA = Date.parse('2027-01-01T00:00:00-05:00');
 
 module.exports = (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -23,7 +30,7 @@ module.exports = (req, res) => {
     return;
   }
   const orderId = `CCG-${id}-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
-  const amount = String(producto.amount);
+  const amount = String(producto.oferta && Date.now() < FIN_OFERTA ? producto.oferta : producto.amount);
   const signature = crypto
     .createHash('sha256')
     .update(`${orderId}${amount}${producto.currency}${secret}`)

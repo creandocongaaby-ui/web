@@ -10,7 +10,45 @@ const REMITENTE = 'Gaby de Creando con Gaaby <hola@creandocongaaby.com>';
 const WHATSAPP = 'https://wa.me/573208944328';
 
 // Completa aquí los enlaces de acceso de cada producto.
+// Lo que reciben todas las versiones de Mía, además de su PDF.
+const MIA_EXTRA = `<p style="margin:0 0 12px">Además te dejo:</p>
+<p style="margin:0 0 10px"><a href="https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Stickers-Mia-2027.zip" style="color:#75052F;font-weight:600">Descargar mis 81 stickers</a></p>
+<p style="margin:0 0 18px"><a href="https://creandocongaaby.com/agenda-mia/guia-goodnotes/" style="color:#75052F;font-weight:600">Ver la guía para usarla en GoodNotes</a></p>
+<p style="background:#FFF1F6;border-radius:10px;padding:12px 16px;font-size:14px">Guarda este correo: los enlaces te sirven para volver a descargarla cuando la necesites.</p>`;
+
 const PRODUCTOS = {
+  miadoshoras: {
+    nombre: 'Agenda Mía 2027 · Dos días por hoja, con horario',
+    asunto: 'Tu agenda Mía 2027 ya es tuya',
+    enlace: 'https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Mia-2027-dos-dias-con-horario.pdf',
+    boton: 'Descargar mi agenda',
+    texto: 'Gracias por elegir Mía para organizar tu 2027. Abre este correo en tu iPad para descargarla directo y llevarla a GoodNotes.',
+    extra: MIA_EXTRA,
+  },
+  miados: {
+    nombre: 'Agenda Mía 2027 · Dos días por hoja, sin horario',
+    asunto: 'Tu agenda Mía 2027 ya es tuya',
+    enlace: 'https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Mia-2027-dos-dias-sin-horario.pdf',
+    boton: 'Descargar mi agenda',
+    texto: 'Gracias por elegir Mía para organizar tu 2027. Abre este correo en tu iPad para descargarla directo y llevarla a GoodNotes.',
+    extra: MIA_EXTRA,
+  },
+  miaunohoras: {
+    nombre: 'Agenda Mía 2027 · Un día por hoja, con horario',
+    asunto: 'Tu agenda Mía 2027 ya es tuya',
+    enlace: 'https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Mia-2027-un-dia-con-horario.pdf',
+    boton: 'Descargar mi agenda',
+    texto: 'Gracias por elegir Mía para organizar tu 2027. Abre este correo en tu iPad para descargarla directo y llevarla a GoodNotes.',
+    extra: MIA_EXTRA,
+  },
+  miauno: {
+    nombre: 'Agenda Mía 2027 · Un día por hoja, sin horario',
+    asunto: 'Tu agenda Mía 2027 ya es tuya',
+    enlace: 'https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Mia-2027-un-dia-sin-horario.pdf',
+    boton: 'Descargar mi agenda',
+    texto: 'Gracias por elegir Mía para organizar tu 2027. Abre este correo en tu iPad para descargarla directo y llevarla a GoodNotes.',
+    extra: MIA_EXTRA,
+  },
   clase: {
     nombre: 'Clase Notion para mentes creativas',
     asunto: 'Tu clase Notion para mentes creativas',
@@ -73,6 +111,7 @@ function plantillaCorreo(p, nombre, orden) {
 <h1 style="font-family:Georgia,serif;font-weight:400;font-size:30px;margin:0 0 16px">${saludo}, gracias por tu compra</h1>
 <p>${p.texto}</p>
 ${accion}
+${p.extra || ''}
 <p style="background:#FFF1F6;border-radius:10px;padding:12px 16px;font-size:14px">Compraste: <b>${p.nombre}</b><br>Orden: ${escapar(orden)}</p>
 <p>Cualquier duda, respondes este correo o me escribes por <a href="${WHATSAPP}" style="color:#75052F;font-weight:600">WhatsApp</a>.</p>
 <p style="margin-top:24px">Con orden y muchos brillitos,<br><b>Gaby</b></p>

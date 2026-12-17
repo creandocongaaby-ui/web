@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mía 2027 · Agenda digital para GoodNotes | Creando con Gaaby</title>
+<meta name="description" content="Mía 2027 es la agenda digital de Creando con Gaaby para GoodNotes: calendario, metas, mapa de sueños, hábitos, finanzas, plan de ahorro, carta 2028 y 81 stickers. Elige tu versión. Precio de lanzamiento 17 USD.">
+<link rel="canonical" href="https://creandocongaaby.com/agenda-mia/">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Mía 2027 · Agenda digital para GoodNotes">
+<meta property="og:description" content="Tu año organizado en tu iPad. Elige tu versión y te llega al correo apenas pagas.">
+<meta property="og:url" content="https://creandocongaaby.com/agenda-mia/">
+<meta property="og:image" content="https://creandocongaaby.com/agenda-mia/img/portada.jpg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Creando con Gaaby">
+<meta name="theme-color" content="#75052F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600;700&display=swap">
+<style>
+:root{
+  --vino:#75052F; --vino-2:#4E0320; --rosa:#FFA6C8; --rosa-osc:#D97FA3; --rosa-cl:#FECEE0; --rosa-xcl:#FFF1F6;
+  --crema:#FEFCF9; --crema-2:#F3EEE7; --salvia:#D9DBB8; --papel:#FFFFFF;
+  --serif:'DM Serif Display',Georgia,serif; --sans:'Poppins',system-ui,sans-serif; --mano:'Caveat',cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--vino);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.label{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rosa-osc)}
+.mano{font-family:var(--mano);font-weight:700}
+.brillo{font-style:italic;background:linear-gradient(transparent 62%,var(--rosa-cl) 62%);padding:0 .08em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:12px;background:var(--vino);color:var(--crema);font:600 16px var(--sans);text-decoration:none;border:1.5px solid var(--vino);cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:4px 4px 0 var(--rosa)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rosa)}
+.btn[aria-busy="true"]{opacity:.7;cursor:wait}
+.btn--linea{background:transparent;color:var(--vino);box-shadow:none}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px;border-radius:6px}
+
+.topbar{background:var(--rosa);color:var(--vino);text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
+.nav{background:var(--vino)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.nav img{height:54px;width:auto}
+.nav a.mini{color:var(--rosa-cl);font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--rosa-cl);padding:8px 18px;border-radius:10px}
+
+.precio{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.precio__antes{font-size:20px;text-decoration:line-through;opacity:.6}
+.precio__ahora{font-family:var(--serif);font-size:54px;line-height:1}
+.precio__ahora small{font-family:var(--sans);font-size:16px;font-weight:600;margin-left:4px}
+.precio__nota{display:inline-block;background:var(--rosa-cl);border-radius:8px;padding:4px 12px;font-size:14px;font-weight:600}
+
+.hero{background:var(--rosa-xcl);padding:64px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,70px);margin:14px 0 18px}
+.hero p.lead{font-size:18px;max-width:520px}
+.hero .compra{margin-top:28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.ipad{position:relative;background:#1f1f1f;border-radius:30px;padding:16px;box-shadow:0 30px 60px -24px rgba(117,5,47,.5);transform:rotate(2deg)}
+.ipad img{border-radius:14px}
+.ipad__nota{position:absolute;left:-18px;bottom:-26px;background:var(--rosa);color:var(--vino);font-family:var(--mano);font-weight:700;font-size:28px;padding:8px 20px;border-radius:14px;transform:rotate(-4deg);box-shadow:4px 4px 0 var(--vino-2)}
+
+section{padding:88px 0}
+.titulo{text-align:center;max-width:760px;margin:0 auto 48px}
+.titulo h2{font-size:clamp(34px,4.6vw,54px);margin:12px 0 14px}
+
+.incluye{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.item{background:var(--papel);border:1.5px solid var(--rosa-cl);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.item img{border-bottom:1.5px solid var(--rosa-cl);aspect-ratio:4/3;object-fit:cover;object-position:top left}
+.item div{padding:20px 22px 24px}
+.item h3{font-size:24px;margin-bottom:6px}
+.lista{margin:40px auto 0;max-width:900px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;padding:0;list-style:none}
+.lista li{display:flex;gap:12px;align-items:flex-start}
+.lista li::before{content:"";flex:0 0 22px;height:22px;margin-top:2px;border-radius:50%;background:var(--rosa-cl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2375052F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+.versiones{background:var(--vino);color:var(--crema)}
+.versiones .label{color:var(--rosa)}
+.versiones .brillo{color:var(--rosa);background:none}
+.opciones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.opcion{position:relative;display:flex;flex-direction:column;background:var(--papel);color:var(--vino);border-radius:18px;padding:12px 12px 18px;cursor:pointer;border:3px solid transparent;transition:border-color .15s,transform .15s}
+.opcion:hover{transform:translateY(-3px)}
+.opcion input{position:absolute;opacity:0;pointer-events:none}
+.opcion img{border-radius:10px;border:1px solid var(--crema-2)}
+.opcion strong{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.1;margin:14px 6px 4px}
+.opcion span.desc{font-size:14px;margin:0 6px;opacity:.85}
+.opcion .marca{position:absolute;top:22px;right:22px;width:30px;height:30px;border-radius:50%;background:var(--papel);border:2px solid var(--vino);display:flex;align-items:center;justify-content:center}
+.opcion .marca svg{opacity:0}
+.opcion:has(input:checked){border-color:var(--rosa)}
+.opcion:has(input:checked) .marca{background:var(--vino)}
+.opcion:has(input:checked) .marca svg{opacity:1}
+.opcion:has(input:focus-visible){outline:3px solid var(--rosa);outline-offset:3px}
+.pagar{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;background:var(--papel);color:var(--vino);border-radius:20px;padding:26px 30px}
+.pagar__elegida{font-size:15px}
+.pagar__elegida b{font-family:var(--serif);font-weight:400;font-size:24px;display:block}
+.pagar .btn{box-shadow:4px 4px 0 var(--rosa)}
+
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:p}
+.paso{background:var(--papel);border:1.5px solid var(--rosa-cl);border-radius:20px;padding:28px 26px}
+.paso::before{counter-increment:p;content:counter(p);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--vino);color:var(--rosa-cl);font-family:var(--serif);font-size:24px;margin-bottom:14px}
+.paso h3{font-size:24px;margin-bottom:6px}
+.centro{text-align:center;margin-top:32px}
+
+.fondo-rosa{background:var(--rosa-xcl)}
+.faq{max-width:800px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--papel);border:1.5px solid var(--rosa-cl);border-radius:14px;padding:4px 26px}
+.faq summary{cursor:pointer;font-weight:600;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--rosa-osc)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 20px}
+
+.cierre{background:var(--rosa);text-align:center}
+.cierre h2{font-size:clamp(38px,5.4vw,64px);margin:12px 0 20px}
+.cierre .precio{justify-content:center;margin-bottom:26px}
+.cierre .btn{box-shadow:5px 5px 0 var(--vino-2)}
+footer{padding:30px 0;text-align:center;font-size:14px;background:var(--vino-2);color:var(--rosa-cl)}
+footer a{color:var(--rosa-cl)}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:56px}
+  .opciones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .incluye{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pasos{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .nav a.mini{display:none}
+  section{padding:64px 0}
+  .hero{padding:44px 0 64px}
+  .incluye,.lista{grid-template-columns:1fr}
+  .opciones{gap:12px}
+  .opcion strong{font-size:19px}
+  .opcion .marca{top:18px;right:18px;width:26px;height:26px}
+  .pagar{padding:22px}
+  .pagar .btn{width:100%}
+  .precio__ahora{font-size:46px}
+  .ipad{transform:none;padding:10px;border-radius:22px}
+  .ipad__nota{left:12px;bottom:-22px;font-size:24px}
+}
+</style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="https://checkout.bold.co/library/boldPaymentButton.js" defer></script>
+</head>
+<body>
+
+<div class="topbar" id="topbar">Precio de lanzamiento: 17 USD hasta el 31 de diciembre</div>
+<header class="nav">
+  <div class="wrap">
+    <a href="/" aria-label="Creando con Gaaby"><img src="/img/logo.png" alt="Creando con Gaaby" width="1023" height="431"></a>
+    <a class="mini" href="#versiones">Quiero mi agenda</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="label">Agenda digital 2027 para GoodNotes</p>
+      <h1>Mía 2027, tu año organizado <span class="brillo">en tu iPad</span></h1>
+      <p class="lead">La agenda que hice con lo que a mí me funciona: soñar el año, aterrizarlo en metas y planificar mes a mes y semana a semana. Todo con enlaces para moverte en un toque.</p>
+      <div class="compra">
+        <div class="precio" data-precio>
+          <span class="precio__antes">25 USD</span>
+          <span class="precio__ahora">17<small>USD</small></span>
+          <span class="precio__nota" data-nota>Precio de lanzamiento hasta el 31 de diciembre</span>
+        </div>
+        <a class="btn" href="#versiones">Elegir mi versión</a>
+      </div>
+    </div>
+    <div class="ipad">
+      <img src="img/portada.jpg" alt="Portada de la agenda Mía 2027 en vinotinto y rosado" width="1200" height="900">
+      <span class="ipad__nota">te llega al correo</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <p class="label">Lo que trae</p>
+      <h2>Todo tu año en <span class="brillo">un solo lugar</span></h2>
+      <p>Las páginas de adentro van en blanco y negro para que escribas con el color que quieras. Las portadas y los stickers llevan los colores de Creando con Gaaby.</p>
+    </div>
+    <div class="incluye">
+      <div class="item"><img src="img/mapa.jpg" alt="Página Mapa de sueños" loading="lazy" width="1200" height="900"><div><h3>Mapa de sueños</h3><p>Escribe cómo quieres que se vea cada área de tu vida y pega fotos que te inspiren.</p></div></div>
+      <div class="item"><img src="img/mes.jpg" alt="Calendario mensual" loading="lazy" width="1200" height="900"><div><h3>Cada mes completo</h3><p>Portada, calendario, inicio de mes, notas, hábitos y finanzas del mes.</p></div></div>
+      <div class="item"><img src="img/ahorro.jpg" alt="Plan de ahorro de 52 semanas" loading="lazy" width="1200" height="900"><div><h3>Plan de ahorro</h3><p>El reto de 52 semanas: si lo completas, ahorras 1.378 en la moneda que tú elijas.</p></div></div>
+      <div class="item"><img src="img/como.jpg" alt="Página Cómo usar tu agenda" loading="lazy" width="1200" height="900"><div><h3>Cómo usarla</h3><p>Te explico paso a paso cómo aprovecharla, con mi domingo de planificación.</p></div></div>
+      <div class="item"><img src="img/carta.jpg" alt="Carta para tu yo de 2028" loading="lazy" width="1200" height="900"><div><h3>Carta 2028</h3><p>Le escribes a tu yo del futuro y la abres el 1 de enero de 2028.</p></div></div>
+      <div class="item"><img src="img/stickers.jpg" alt="Stickers de Mía 2027" loading="lazy" width="1200" height="1806"><div><h3>81 stickers</h3><p>Para marcar citas, pagos y pendientes, y decorar tus días.</p></div></div>
+    </div>
+    <ul class="lista">
+      <li>Calendarios 2027 y 2028</li>
+      <li>Metas por área con pasos pequeños</li>
+      <li>Cumpleaños del año</li>
+      <li>12 portadas de mes con frases</li>
+      <li>Hábitos del mes, de la semana y del día</li>
+      <li>Finanzas: ingresos, gastos fijos y variables</li>
+      <li>Pestañas y enlaces para saltar a cualquier mes o día</li>
+      <li>Cierre del año y páginas de notas</li>
+    </ul>
+  </div>
+</section>
+
+<section class="versiones" id="versiones">
+  <div class="wrap">
+    <div class="titulo">
+      <p class="label">Elige tu versión</p>
+      <h2>Mía se adapta a <span class="brillo">tu forma de planificar</span></h2>
+      <p>Las cuatro tienen todo lo anterior. Solo cambia cómo se ven tus días.</p>
+    </div>
+    <div class="opciones" role="radiogroup" aria-label="Versión de la agenda">
+      <label class="opcion"><input type="radio" name="version" value="miadoshoras" data-nombre="Dos días por hoja, con horario" checked>
+        <span class="marca" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#FFA6C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <img src="img/v2h.jpg" alt="Vista de dos días por hoja con horario" loading="lazy" width="1200" height="900">
+        <strong>Dos días por hoja, con horario</strong><span class="desc">De 7 am a 9 pm, más por hacer y urgentes.</span></label>
+      <label class="opcion"><input type="radio" name="version" value="miados" data-nombre="Dos días por hoja, sin horario">
+        <span class="marca" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#FFA6C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <img src="img/v2s.jpg" alt="Vista de dos días por hoja sin horario" loading="lazy" width="1200" height="900">
+        <strong>Dos días por hoja, sin horario</strong><span class="desc">Líneas para escribir libre, más por hacer y urgentes.</span></label>
+      <label class="opcion"><input type="radio" name="version" value="miaunohoras" data-nombre="Un día por hoja, con horario">
+        <span class="marca" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#FFA6C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <img src="img/v1h.jpg" alt="Vista de un día por hoja con horario" loading="lazy" width="1200" height="900">
+        <strong>Un día por hoja, con horario</strong><span class="desc">De 6 am a 9 pm, pendientes de la semana y hábitos del día.</span></label>
+      <label class="opcion"><input type="radio" name="version" value="miauno" data-nombre="Un día por hoja, sin horario">
+        <span class="marca" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#FFA6C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <img src="img/v1s.jpg" alt="Vista de un día por hoja sin horario" loading="lazy" width="1200" height="900">
+        <strong>Un día por hoja, sin horario</strong><span class="desc">Todo el espacio para escribir tu día a tu manera.</span></label>
+    </div>
+    <div class="pagar">
+      <div class="pagar__elegida">Elegiste<b id="elegida">Dos días por hoja, con horario</b></div>
+      <div class="precio" data-precio>
+        <span class="precio__antes">25 USD</span>
+        <span class="precio__ahora">17<small>USD</small></span>
+      </div>
+      <a class="btn" id="comprar" data-pagar="miadoshoras" href="https://wa.me/573208944328?text=Hola%20Gaby%2C%20quiero%20la%20agenda%20M%C3%ADa%202027">Comprar mi agenda</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <p class="label">Cómo funciona</p>
+      <h2>En minutos la tienes en <span class="brillo">GoodNotes</span></h2>
+    </div>
+    <div class="pasos">
+      <div class="paso"><h3>Eliges y pagas</h3><p>Escoges tu versión y pagas con tarjeta de forma segura con Bold.</p></div>
+      <div class="paso"><h3>Te llega al correo</h3><p>Apenas se aprueba el pago te escribo con tu agenda en PDF, los 81 stickers y la guía.</p></div>
+      <div class="paso"><h3>La abres en GoodNotes</h3><p>La importas en tu iPad y empiezas a planificar. Te explico cómo, paso a paso.</p></div>
+    </div>
+    <p class="centro"><a class="btn btn--linea" href="/agenda-mia/guia-goodnotes/">Ver la guía para GoodNotes</a></p>
+  </div>
+</section>
+
+<section class="fondo-rosa">
+  <div class="wrap">
+    <div class="titulo">
+      <p class="label">Preguntas frecuentes</p>
+      <h2>Antes de <span class="brillo">comprar</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Es una agenda física?</summary><p>No. Es un PDF digital horizontal que usas en GoodNotes. No te llega nada por correo físico.</p></details>
+      <details><summary>¿En qué dispositivo la uso?</summary><p>Está diseñada para GoodNotes en iPad. También la puedes abrir en otras apps de notas que lean PDF, pero ahí los enlaces entre páginas pueden no funcionar.</p></details>
+      <details><summary>¿Cómo funcionan los enlaces?</summary><p>Las pestañas de los meses, el calendario del año y los días te llevan a la página que tocas. En GoodNotes funcionan tocando en modo lectura, o dejando presionado el enlace y eligiendo abrirlo mientras escribes.</p></details>
+      <details><summary>¿Qué versión me conviene?</summary><p>Si tu día depende de horarios, elige una con horario. Si prefieres anotar libre, una sin horario. Dos días por hoja es más práctica; un día por hoja te da más espacio para escribir.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Con tarjeta de crédito o débito a través de Bold, en dólares. Tu banco lo convierte a tu moneda.</p></details>
+      <details><summary>¿Cuánto tarda en llegar?</summary><p>Te llega al correo apenas se aprueba el pago. Si no lo ves en unos minutos, revisa en promociones o spam, o escríbeme.</p></details>
+      <details><summary>Tengo una duda, ¿a quién le escribo?</summary><p>A mí, por <a href="https://wa.me/573208944328?text=Hola%20Gaby%2C%20tengo%20una%20duda%20sobre%20la%20agenda%20M%C3%ADa%202027">WhatsApp</a> o a <a href="mailto:creandocongaaby@gmail.com">creandocongaaby@gmail.com</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <p class="label" style="color:var(--vino)">Mía 2027</p>
+    <h2>Tu 2027 empieza <span style="font-style:italic">con orden</span></h2>
+    <div class="precio" data-precio>
+      <span class="precio__antes">25 USD</span>
+      <span class="precio__ahora">17<small>USD</small></span>
+      <span class="precio__nota" data-nota>Precio de lanzamiento hasta el 31 de diciembre</span>
+    </div>
+    <a class="btn" href="#versiones">Elegir mi versión</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Creando con Gaaby · <a href="/">creandocongaaby.com</a> · <a href="https://instagram.com/creandocongaaby">@creandocongaaby</a></div></footer>
+
+<script>
+(function(){
+  // Precio de lanzamiento hasta el 31 de diciembre de 2026 (hora de Colombia). El servidor cobra lo mismo.
+  var FIN_OFERTA = new Date('2027-01-01T00:00:00-05:00').getTime();
+  if (Date.now() >= FIN_OFERTA) {
+    document.querySelectorAll('[data-precio]').forEach(function(p){
+      var a = p.querySelector('.precio__antes'); if (a) a.remove();
+      p.querySelector('.precio__ahora').innerHTML = '25<small>USD</small>';
+      var n = p.querySelector('[data-nota]'); if (n) n.remove();
+    });
+    var t = document.getElementById('topbar'); if (t) t.remove();
+  }
+
+  // Versión elegida
+  var comprar = document.getElementById('comprar'), elegida = document.getElementById('elegida');
+  document.querySelectorAll('input[name="version"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      comprar.setAttribute('data-pagar', r.value);
+      elegida.textContent = r.getAttribute('data-nombre');
+    });
+  });
+
+  // Pago con Bold: pide la firma al servidor y abre la pasarela.
+  // Si algo falla, el botón sigue funcionando como enlace a WhatsApp.
+  comprar.addEventListener('click', function(e){
+    if (typeof window.BoldCheckout === 'undefined') return;
+    e.preventDefault();
+    var producto = comprar.getAttribute('data-pagar'), texto = comprar.textContent, wa = comprar.href;
+    comprar.setAttribute('aria-busy', 'true'); comprar.textContent = 'Abriendo pago...';
+    fetch('/api/bold-firma?producto=' + encodeURIComponent(producto), { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('sin firma'); return r.json(); })
+      .then(function(d){
+        var checkout = new window.BoldCheckout({
+          orderId: d.orderId, currency: d.currency, amount: d.amount, apiKey: d.apiKey,
+          integritySignature: d.signature, description: d.description,
+          redirectionUrl: location.origin + '/gracias.html?producto=' + producto
+        });
+        checkout.open();
+      })
+      .catch(function(){ window.location.href = wa; })
+      .finally(function(){ setTimeout(function(){ comprar.removeAttribute('aria-busy'); comprar.textContent = texto; }, 2500); });
+  });
+})();
+</script>
+</body>
+</html>
