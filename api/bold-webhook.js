@@ -11,9 +11,15 @@ const WHATSAPP = 'https://wa.me/573208944328';
 
 // Completa aquí los enlaces de acceso de cada producto.
 // Lo que reciben todas las versiones de Mía, además de su PDF.
-const MIA_EXTRA = `<p style="margin:0 0 12px">Además te dejo:</p>
-<p style="margin:0 0 10px"><a href="https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Stickers-Mia-2027.zip" style="color:#75052F;font-weight:600">Descargar mis 81 stickers</a></p>
-<p style="margin:0 0 18px"><a href="https://creandocongaaby.com/agendamiapdf/guia-goodnotes/" style="color:#75052F;font-weight:600">Ver la guía para usarla en GoodNotes</a></p>
+const MIA_EXTRA = `<p style="margin:0 0 10px;font-weight:bold">Cómo llevarla a GoodNotes en 3 pasos</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 18px">
+<tr><td style="vertical-align:top;width:34px;padding:0 0 12px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#75052F;color:#FECEE0;font-weight:bold">1</span></td><td style="padding:2px 0 12px">Abre este correo en tu iPad y toca <b>Descargar mi agenda</b>. Puede tardar un poquito, tiene muchas páginas.</td></tr>
+<tr><td style="vertical-align:top;width:34px;padding:0 0 12px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#75052F;color:#FECEE0;font-weight:bold">2</span></td><td style="padding:2px 0 12px">Cuando se abra, toca el botón de compartir (el cuadrito con la flecha hacia arriba) y elige <b>GoodNotes</b>.</td></tr>
+<tr><td style="vertical-align:top;width:34px;padding:0"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#75052F;color:#FECEE0;font-weight:bold">3</span></td><td style="padding:2px 0 0">Elige <b>Importar como nuevo documento</b> y listo, ya puedes escribir. Para usar las pestañas y los enlaces, tócalos en modo lectura.</td></tr>
+</table>
+<p style="margin:0 0 10px">También te dejo:</p>
+<p style="margin:0 0 8px"><a href="https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Stickers-Mia-2027.zip" style="color:#75052F;font-weight:600">Descargar mis 81 stickers</a></p>
+<p style="margin:0 0 18px"><a href="https://creandocongaaby.com/agendamiapdf/guia-goodnotes/" style="color:#75052F;font-weight:600">Ver la guía completa (stickers y enlaces)</a></p>
 <p style="background:#FFF1F6;border-radius:10px;padding:12px 16px;font-size:14px">Guarda este correo: los enlaces te sirven para volver a descargarla cuando la necesites.</p>`;
 
 const PRODUCTOS = {
@@ -22,7 +28,7 @@ const PRODUCTOS = {
     asunto: 'Tu agenda Mía 2027 ya es tuya',
     enlace: 'https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Mia-2027-dos-dias-con-horario.pdf',
     boton: 'Descargar mi agenda',
-    texto: 'Gracias por elegir Mía para organizar tu 2027. Abre este correo en tu iPad para descargarla directo y llevarla a GoodNotes.',
+    texto: 'Qué alegría que Mía te acompañe este 2027. Aquí tienes tu agenda lista para descargar.',
     extra: MIA_EXTRA,
   },
   miados: {
@@ -30,7 +36,7 @@ const PRODUCTOS = {
     asunto: 'Tu agenda Mía 2027 ya es tuya',
     enlace: 'https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Mia-2027-dos-dias-sin-horario.pdf',
     boton: 'Descargar mi agenda',
-    texto: 'Gracias por elegir Mía para organizar tu 2027. Abre este correo en tu iPad para descargarla directo y llevarla a GoodNotes.',
+    texto: 'Qué alegría que Mía te acompañe este 2027. Aquí tienes tu agenda lista para descargar.',
     extra: MIA_EXTRA,
   },
   miaunohoras: {
@@ -38,7 +44,7 @@ const PRODUCTOS = {
     asunto: 'Tu agenda Mía 2027 ya es tuya',
     enlace: 'https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Mia-2027-un-dia-con-horario.pdf',
     boton: 'Descargar mi agenda',
-    texto: 'Gracias por elegir Mía para organizar tu 2027. Abre este correo en tu iPad para descargarla directo y llevarla a GoodNotes.',
+    texto: 'Qué alegría que Mía te acompañe este 2027. Aquí tienes tu agenda lista para descargar.',
     extra: MIA_EXTRA,
   },
   miauno: {
@@ -46,7 +52,7 @@ const PRODUCTOS = {
     asunto: 'Tu agenda Mía 2027 ya es tuya',
     enlace: 'https://creandocongaaby.com/descargas/043f5299af5f1397cd4019c3/Mia-2027-un-dia-sin-horario.pdf',
     boton: 'Descargar mi agenda',
-    texto: 'Gracias por elegir Mía para organizar tu 2027. Abre este correo en tu iPad para descargarla directo y llevarla a GoodNotes.',
+    texto: 'Qué alegría que Mía te acompañe este 2027. Aquí tienes tu agenda lista para descargar.',
     extra: MIA_EXTRA,
   },
   clase: {
@@ -103,7 +109,7 @@ function plantillaCorreo(p, nombre, orden) {
   const accion = p.enlace
     ? `<p style="margin:28px 0;text-align:center"><a href="${p.enlace}" style="background:#75052F;color:#FEFCF9;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:10px;display:inline-block">${p.boton}</a></p>`
     : `<p>En las próximas horas te escribo con tu acceso. Si lo necesitas antes, escríbeme por <a href="${WHATSAPP}" style="color:#75052F;font-weight:600">WhatsApp</a>.</p>`;
-  return `<!doctype html><html><body style="margin:0;background:#FFF1F6;font-family:Arial,Helvetica,sans-serif;color:#75052F">
+  return `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#FFF1F6;font-family:Arial,Helvetica,sans-serif;color:#75052F">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF1F6;padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border-radius:20px;overflow:hidden">
 <tr><td style="background:#75052F;padding:22px;text-align:center"><img src="https://creandocongaaby.com/img/logo.png" alt="Creando con Gaaby" width="180" style="display:inline-block"></td></tr>
