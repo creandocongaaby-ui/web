@@ -135,13 +135,34 @@ ${p.extra || ''}
 </table></td></tr></table></body></html>`;
 }
 
-async function enviar(para, asunto, html, responderA) {
+async function enviar(para, asunto, html, responderA, idem) {
+  const headers = { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' };
+  if (idem) headers['Idempotency-Key'] = idem.slice(0, 256);
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify({ from: REMITENTE, to: [para], subject: asunto, html, reply_to: responderA }),
   });
   if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
+}
+
+
+// Envía el correo al cliente y el aviso a Gaby. Lo usan el webhook de Bold y la página de gracias.
+// La clave de idempotencia evita que el mismo correo salga dos veces.
+async function entregar({ referencia, correo, nombre, monto, boldId }) {
+  const idOrden = (String(referencia).match(/^CCG-([a-z]+)-/) || [])[1] || '';
+  const p = PRODUCTOS[idOrden.startsWith('test') ? idOrden.slice(4) : idOrden];
+  if (!p) return { ok: false, motivo: 'producto' };
+  if (!process.env.RESEND_API_KEY) return { ok: false, motivo: 'sin RESEND_API_KEY' };
+  const resultado = { ok: true, cliente: 'sin correo', aviso: 'no' };
+  if (correo) {
+    await enviar(correo, p.asunto, plantillaCorreo(p, nombre, referencia), CORREO_GABY, `venta-${referencia}`);
+    resultado.cliente = 'enviado';
+  }
+  await enviar(CORREO_GABY, `Nueva venta: ${p.nombre}`,
+    `<p>Nueva venta aprobada en Bold.</p><p><b>${p.nombre}</b> · ${escapar(monto)}<br>Cliente: ${escapar(nombre || 'sin nombre')} · ${escapar(correo || 'sin correo')}<br>Orden: ${escapar(referencia)} · Bold: ${escapar(boldId || '')}</p><p>${p.enlace ? 'El cliente recibió su acceso por correo.' : 'Falta enviarle el acceso: no hay enlace configurado.'}</p>`, correo, `aviso-${referencia}`);
+  resultado.aviso = 'enviado';
+  return resultado;
 }
 
 module.exports = async (req, res) => {
@@ -169,17 +190,12 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const correo = d.payer_email;
-  const nombre = d.card && d.card.cardholder_name;
-  const monto = d.amount ? `${d.amount.total} ${d.amount.currency}` : '';
   try {
-    if (process.env.RESEND_API_KEY) {
-      if (correo) await enviar(correo, p.asunto, plantillaCorreo(p, nombre, referencia), CORREO_GABY);
-      await enviar(CORREO_GABY, `Nueva venta: ${p.nombre}`,
-        `<p>Nueva venta aprobada en Bold.</p><p><b>${p.nombre}</b> · ${escapar(monto)}<br>Cliente: ${escapar(nombre || 'sin nombre')} · ${escapar(correo || 'sin correo')}<br>Orden: ${escapar(referencia)} · Bold: ${escapar(d.payment_id)}</p><p>${p.enlace ? 'El cliente recibió su acceso por correo.' : 'Falta enviarle el acceso: no hay enlace configurado.'}</p>`, correo);
-    }
+    await entregar({ referencia, correo: d.payer_email, nombre: d.card && d.card.cardholder_name, monto: d.amount ? `${d.amount.total} ${d.amount.currency}` : '', boldId: d.payment_id });
   } catch (e) {
     console.error(e);
   }
   res.status(200).json({ ok: true });
 };
+
+module.exports.entregar = entregar;

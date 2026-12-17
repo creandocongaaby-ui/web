@@ -85,6 +85,33 @@ p{margin:0 0 12px;font-size:17px}
     boton('No me llegó el correo', wa('Hola Gaby, ya pagué ' + nombre + ' y no me llegó el correo con el acceso.'), true);
   }
   boton('Volver a la página', '/', true);
+
+  // Confirma el pago con Bold y envía el correo desde aquí también,
+  // por si el aviso automático de Bold tarda o no llega. No se duplica.
+  if (orden && estado !== 'rejected' && estado !== 'failed' && producto !== 'sesion') {
+    var intentos = 0;
+    var nota = document.createElement('p');
+    nota.style.cssText = 'font-size:14px;opacity:.8;margin-top:6px';
+    nota.textContent = 'Confirmando tu pago…';
+    texto.appendChild(nota);
+    (function confirmar() {
+      intentos++;
+      fetch('/api/bold-confirmar?orden=' + encodeURIComponent(orden), { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.estado === 'APPROVED') {
+            nota.textContent = d.correo === 'enviado' ? 'Pago confirmado. Ya te enviamos el correo.' : 'Pago confirmado. Si el correo no te llega en unos minutos, escríbeme.';
+          } else if ((d.estado === 'PROCESSING' || d.estado === 'PENDING' || d.estado === 'NO_TRANSACTION_FOUND' || d.estado === 'bold-404') && intentos < 10) {
+            setTimeout(confirmar, 4000);
+          } else if (d.estado === 'REJECTED' || d.estado === 'FAILED' || d.estado === 'VOIDED') {
+            nota.textContent = 'Bold no aprobó el pago. Si crees que es un error, escríbeme.';
+          } else {
+            nota.textContent = '';
+          }
+        })
+        .catch(function () { if (intentos < 10) setTimeout(confirmar, 4000); });
+    })();
+  }
 })();
 </script>
 </body>
