@@ -50,6 +50,7 @@ p{margin:0}
 .precio__antes{font-size:20px;text-decoration:line-through;opacity:.6}
 .precio__ahora{font-family:var(--serif);font-size:54px;line-height:1}
 .precio__ahora small{font-family:var(--sans);font-size:16px;font-weight:600;margin-left:4px}
+.precio__cop{flex-basis:100%;font-size:15px;font-weight:500;opacity:.85}
 .precio__nota{display:inline-block;background:var(--rosa-cl);border-radius:8px;padding:4px 12px;font-size:14px;font-weight:600}
 
 .hero{background:var(--rosa-xcl);padding:64px 0 80px;overflow:hidden}
@@ -94,6 +95,16 @@ section{padding:88px 0}
 .pagar__elegida{font-size:15px}
 .pagar__elegida b{font-family:var(--serif);font-weight:400;font-size:24px;display:block}
 .pagar .btn{box-shadow:4px 4px 0 var(--rosa)}
+.pagar__banco{flex-basis:100%;margin:0;font-size:14px;opacity:.8}
+.barra{display:none}
+@media (max-width:760px){
+  .barra{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;align-items:center;justify-content:space-between;gap:12px;background:var(--vino);color:var(--crema);border-radius:18px;padding:12px 12px 12px 18px;box-shadow:0 14px 30px -10px rgba(117,5,47,.6);transition:transform .25s,opacity .25s}
+  .barra.oculta{transform:translateY(140%);opacity:0;pointer-events:none}
+  .barra__txt{font-size:13px;line-height:1.25}
+  .barra__txt b{display:block;font-family:var(--serif);font-weight:400;font-size:22px}
+  .barra .btn{min-height:48px;padding:10px 20px;background:var(--rosa);color:var(--vino);border-color:var(--rosa);box-shadow:none;flex:none}
+  body{padding-bottom:96px}
+}
 
 .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:p}
 .paso{background:var(--papel);border:1.5px solid var(--rosa-cl);border-radius:20px;padding:28px 26px}
@@ -188,6 +199,7 @@ src="https://www.facebook.com/tr?id=2190248178291347&ev=PageView&noscript=1"
         <div class="precio" data-precio>
           <span class="precio__antes">25 USD</span>
           <span class="precio__ahora">17<small>USD</small></span>
+          <span class="precio__cop" data-cop>unos 55.000 pesos colombianos</span>
           <span class="precio__nota" data-nota>Precio de lanzamiento hasta el 31 de diciembre</span>
         </div>
         <a class="btn" href="#versiones">Elegir mi versión</a>
@@ -258,8 +270,10 @@ src="https://www.facebook.com/tr?id=2190248178291347&ev=PageView&noscript=1"
       <div class="precio" data-precio>
         <span class="precio__antes">25 USD</span>
         <span class="precio__ahora">17<small>USD</small></span>
+          <span class="precio__cop" data-cop>unos 55.000 pesos colombianos</span>
       </div>
       <a class="btn" id="comprar" data-pagar="miadoshoras" href="https://wa.me/573208944328?text=Hola%20Gaby%2C%20quiero%20la%20agenda%20M%C3%ADa%202027">Comprar mi agenda</a>
+      <p class="pagar__banco">Pagas con tarjeta. Si es colombiana, tu banco te lo cobra en pesos.</p>
     </div>
   </div>
 </section>
@@ -317,12 +331,14 @@ src="https://www.facebook.com/tr?id=2190248178291347&ev=PageView&noscript=1"
     <div class="precio" data-precio>
       <span class="precio__antes">25 USD</span>
       <span class="precio__ahora">17<small>USD</small></span>
+          <span class="precio__cop" data-cop>unos 55.000 pesos colombianos</span>
       <span class="precio__nota" data-nota>Precio de lanzamiento hasta el 31 de diciembre</span>
     </div>
     <a class="btn" href="#versiones">Elegir mi versión</a>
   </div>
 </section>
 </main>
+<div class="barra" id="barra"><div class="barra__txt">Mía 2027 en PDF<b data-barra-precio>17 USD</b><span data-barra-cop>unos 55.000 COP</span></div><a class="btn" href="#versiones">Comprar</a></div>
 
 <footer><div class="wrap">Creando con Gaaby · <a href="/">creandocongaaby.com</a> · <a href="https://instagram.com/creandocongaaby">@creandocongaaby</a></div></footer>
 
@@ -335,9 +351,26 @@ src="https://www.facebook.com/tr?id=2190248178291347&ev=PageView&noscript=1"
       var a = p.querySelector('.precio__antes'); if (a) a.remove();
       p.querySelector('.precio__ahora').innerHTML = '25<small>USD</small>';
       var n = p.querySelector('[data-nota]'); if (n) n.remove();
+      var c = p.querySelector('[data-cop]'); if (c) c.textContent = 'unos 80.000 pesos colombianos';
     });
+    var bp = document.querySelector('[data-barra-precio]'); if (bp) bp.textContent = '25 USD';
+    var bc = document.querySelector('[data-barra-cop]'); if (bc) bc.textContent = 'unos 80.000 COP';
     var t = document.getElementById('topbar'); if (t) t.remove();
   }
+
+  // Barra fija en el celular: se esconde arriba del todo y cuando ya se ve la compra
+  (function(){
+    var barra = document.getElementById('barra'); if (!barra || !('IntersectionObserver' in window)) return;
+    var vis = {};
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ vis[e.target.id || e.target.className] = e.isIntersecting; });
+      var ocultar = Object.keys(vis).some(function(k){ return vis[k]; });
+      barra.classList.toggle('oculta', ocultar);
+    }, { threshold: 0.15 });
+    ['versiones'].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+    var heroCompra = document.querySelector('.hero .compra'); if (heroCompra) io.observe(heroCompra);
+    var cierre = document.querySelector('.cierre'); if (cierre) io.observe(cierre);
+  })();
 
   // Versión elegida
   var comprar = document.getElementById('comprar'), elegida = document.getElementById('elegida');
