@@ -119,7 +119,7 @@ src="https://www.facebook.com/tr?id=2190248178291347&ev=PageView&noscript=1"
           if (d.estado === 'APPROVED') {
             try {
               if (window.fbq && !localStorage.getItem('px-' + orden)) {
-                fbq('track', 'Purchase', { value: Number(d.monto) || 0, currency: 'USD', content_name: producto }, { eventID: orden });
+                fbq('track', 'Purchase', { value: Number(d.monto) || 0, currency: d.moneda || 'USD', content_name: producto }, { eventID: orden });
                 localStorage.setItem('px-' + orden, '1');
               }
             } catch (e) {}

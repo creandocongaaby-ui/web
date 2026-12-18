@@ -734,6 +734,7 @@ src="https://www.facebook.com/tr?id=2190248178291347&ev=PageView&noscript=1"
   });
 
   // Precio de lanzamiento de Mía hasta el 31 de diciembre de 2026
+  fetch('/api/precio-mia',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){if(d.moneda!=='COP')return;var f=function(n){return Number(n).toLocaleString('es-CO');};document.querySelectorAll('[data-precio-mia]').forEach(function(p){var big=p.classList.contains('mia__precio');p.innerHTML=(d.antes?(big?'<s>'+f(d.antes)+'</s>':'<s style="font-size:.55em;opacity:.6;margin-right:6px">'+f(d.antes)+'</s>'):'')+f(d.ahora)+' <small>COP</small>';});var b=document.querySelector('[data-mia-barra]');if(b&&d.enOferta)b.textContent='Precio de lanzamiento: '+f(d.ahora)+' COP';}).catch(function(){});
   if(Date.now()>=Date.parse('2027-01-01T00:00:00-05:00')){document.querySelectorAll('[data-precio-mia]').forEach(function(p){p.innerHTML='25 <small>USD</small>';});document.querySelectorAll('[data-mia-nota]').forEach(function(n){n.remove();});var b=document.querySelector('[data-mia-barra]');if(b)b.textContent='Conócela aquí';}
 
   document.querySelectorAll('[data-carrusel]').forEach(function(c){

@@ -1,6 +1,7 @@
 // Genera la orden y la firma de integridad de Bold para cada producto.
 // La llave secreta vive en las variables de entorno de Vercel, nunca en la página.
 const crypto = require('crypto');
+const { monedaPara, precio } = require('./precio-mia.js');
 
 const PRODUCTOS = {
   clase: { amount: 25, currency: 'USD', description: 'Clase Notion para mentes creativas' },
@@ -34,16 +35,23 @@ module.exports = (req, res) => {
     return;
   }
   const orderId = `CCG-${id}-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
-  const amount = String(producto.oferta && Date.now() < FIN_OFERTA ? producto.oferta : producto.amount);
+  let amount = String(producto.oferta && Date.now() < FIN_OFERTA ? producto.oferta : producto.amount);
+  let currency = producto.currency;
+  // Mía: en Colombia se cobra en pesos (con PSE y Nequi), afuera en dólares.
+  if (id.startsWith('mia')) {
+    const { moneda } = monedaPara(req);
+    currency = moneda;
+    amount = String(precio(moneda).ahora);
+  }
   const signature = crypto
     .createHash('sha256')
-    .update(`${orderId}${amount}${producto.currency}${secret}`)
+    .update(`${orderId}${amount}${currency}${secret}`)
     .digest('hex');
   res.status(200).json({
     apiKey,
     orderId,
     amount,
-    currency: producto.currency,
+    currency,
     description: producto.description,
     signature,
   });
